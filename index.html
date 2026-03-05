@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT Teaching Use Case Explorer</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --primary: #1f4b99;
+      --primary-soft: #e8f0ff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 0.5rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem;
+      font-size: 0.95rem;
+      background-color: #fff;
+      color: var(--text);
+    }
+
+    .btn-wrap {
+      margin-top: 1.3rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover,
+    button:focus {
+      background: #163a78;
+      outline: none;
+    }
+
+    .output-title {
+      color: var(--primary);
+      margin: 0 0 0.8rem;
+      font-size: 1.25rem;
+    }
+
+    .section {
+      padding: 0.85rem;
+      background: #fcfdff;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .section h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .placeholder {
+      color: var(--muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>ChatGPT Teaching Use Case Explorer</h1>
+      <p class="subtitle">Select your teaching context to generate practical examples of how ChatGPT capabilities can support learning.</p>
+
+      <div class="grid">
+        <div>
+          <label for="discipline">1. Discipline</label>
+          <select id="discipline"></select>
+        </div>
+        <div>
+          <label for="topic">2. Teaching Topic</label>
+          <select id="topic"></select>
+        </div>
+        <div>
+          <label for="profile">3. Student Profile</label>
+          <select id="profile"></select>
+        </div>
+        <div>
+          <label for="capability">4. ChatGPT Capability</label>
+          <select id="capability"></select>
+        </div>
+        <div>
+          <label for="goal">5. Teaching Goal</label>
+          <select id="goal"></select>
+        </div>
+      </div>
+
+      <div class="btn-wrap">
+        <button id="generateBtn" type="button">Generate Teaching Use Case</button>
+      </div>
+    </section>
+
+    <section class="card" id="outputPanel">
+      <h2 class="output-title">Generated Use Case</h2>
+      <p class="placeholder">Choose your options and click <strong>Generate Teaching Use Case</strong> to see tailored recommendations.</p>
+    </section>
+  </main>
+
+  <script>
+    const options = {
+      discipline: [
+        "Business & Law", "Marketing & Communications", "Engineering", "Computer Science",
+        "Social Sciences", "Health Sciences", "Education", "English", "Foundation Studies", "Other"
+      ],
+      topic: [
+        "Concept explanation", "Case study discussion", "Industry project", "Capstone project",
+        "Data analysis", "Ethics discussion", "Problem solving", "Research methods"
+      ],
+      profile: [
+        "First year undergraduate", "Final year undergraduate", "Master's students", "Adult learners",
+        "Working professionals", "International students", "Students struggling academically", "High performing students"
+      ],
+      capability: [
+        "Canvas (visual teaching design)", "Agents (learning monitoring)",
+        "Codex (building interactive learning tools)", "Connected Apps (LMS/email/calendar insights)"
+      ],
+      goal: [
+        "Improve student engagement", "Detect struggling students early", "Support industry projects",
+        "Clarify difficult concepts", "Improve critical thinking", "Strengthen professional skills",
+        "Provide learning interventions"
+      ]
+    };
+
+    const capabilityDetails = {
+      "Canvas (visual teaching design)": {
+        help: "Canvas can map lesson flow visually, making it easier to plan class activities, checkpoints, and revision pathways for different student needs.",
+        useCase: "During a weekly lesson-planning session, you use Canvas to co-design a 2-hour workshop structure with mini-activities, prompts, and reflection points tailored to your chosen topic.",
+        activity: "Ask students to create a visual concept map in small groups, then use ChatGPT prompts to compare their map with an expert model and identify missing links.",
+        codexTool: "A simple drag-and-drop lesson storyboard builder that exports a class plan and student worksheet template."
+      },
+      "Agents (learning monitoring)": {
+        help: "Agents can track progress indicators from student interactions and flag patterns such as low participation, missed milestones, or recurring misconceptions.",
+        useCase: "Each week, an Agent summarizes class discussion quality and assignment progress, helping you identify which student groups need proactive follow-up.",
+        activity: "Run a mid-semester check-in where flagged students receive a short guided reflection and a targeted support plan discussed during tutorial time.",
+        codexTool: "A dashboard tool that highlights at-risk students based on simple engagement and submission metrics with intervention suggestions."
+      },
+      "Codex (building interactive learning tools)": {
+        help: "Codex can accelerate creation of lightweight learning apps, quizzes, and simulations that reinforce subject understanding through active practice.",
+        useCase: "You generate a small browser-based activity aligned to your topic so students can test ideas instantly and receive scaffolded hints.",
+        activity: "Facilitate a lab/tutorial where students use the tool to solve scenario-based tasks, then debrief common errors and alternative strategies.",
+        codexTool: "A topic-specific interactive quiz or case simulator with automated feedback and downloadable summary notes."
+      },
+      "Connected Apps (LMS/email/calendar insights)": {
+        help: "Connected Apps can bring together LMS deadlines, communication patterns, and calendar milestones so teaching actions are based on timely context.",
+        useCase: "Before each class, ChatGPT generates a briefing from LMS announcements and upcoming assessment dates, helping you prioritize support messages.",
+        activity: "Introduce a weekly 'learning pulse' routine where students review key deadlines and submit one challenge point that informs your next class mini-lesson.",
+        codexTool: "A weekly teaching brief generator that combines LMS data and class calendar events into an actionable checklist."
+      }
+    };
+
+    function fillSelect(id, values) {
+      const el = document.getElementById(id);
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        el.appendChild(option);
+      });
+    }
+
+    Object.entries(options).forEach(([id, values]) => fillSelect(id, values));
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const discipline = document.getElementById("discipline").value;
+      const topic = document.getElementById("topic").value;
+      const profile = document.getElementById("profile").value;
+      const capability = document.getElementById("capability").value;
+      const goal = document.getElementById("goal").value;
+
+      const details = capabilityDetails[capability];
+      const contextSummary = `You teach ${discipline} with a focus on ${topic} for ${profile}, and your goal is to ${goal.toLowerCase()}.`;
+
+      document.getElementById("outputPanel").innerHTML = `
+        <h2 class="output-title">Generated Use Case</h2>
+        <div class="section">
+          <h3>1) Context Summary</h3>
+          <p>${contextSummary}</p>
+        </div>
+        <div class="section">
+          <h3>2) How ${capability} Could Help</h3>
+          <p>${details.help}</p>
+        </div>
+        <div class="section">
+          <h3>3) Example Classroom Use Case</h3>
+          <p>${details.useCase}</p>
+        </div>
+        <div class="section">
+          <h3>4) Suggested Practical Activity / Intervention</h3>
+          <p>${details.activity}</p>
+        </div>
+        <div class="section">
+          <h3>5) Optional Codex-Built Tool Idea</h3>
+          <p>${details.codexTool}</p>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
